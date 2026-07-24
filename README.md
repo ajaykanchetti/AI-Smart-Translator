@@ -4,6 +4,12 @@ A modern, high-performance web application designed to break language barriers i
 
 ---
 
+## 🔗 Live Demo
+
+👉 **[Experience AI Smart Translator Live Here](https://ajaykanchetti.github.io/AI-Smart-Translator/)**
+
+---
+
 ## ✨ Features
 
 - **🌐 Multi-Language Support**: Translate across global and regional languages including Telugu, Hindi, Tamil, Kannada, Malayalam, English, Spanish, French, German, Japanese, Arabic, and more.
@@ -28,8 +34,8 @@ A modern, high-performance web application designed to break language barriers i
 
 1. **Clone or Download the Repository**:
    ```bash
-   git clone https://github.com/your-username/ai-smart-translator.git
-   cd ai-smart-translator
+   git clone https://github.com/ajaykanchetti/AI-Smart-Translator.git
+   cd AI-Smart-Translator
    ```
 
 2. **Run Locally**:
