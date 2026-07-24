@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Translator | Multi-Language & Romanized Detection</title>
+    <meta name="description" content="Advanced AI Language Translator with automatic detection for Romanized Indian languages like Telugu (Telglish) and Hindi (Hinglish), voice recognition, and text-to-speech.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>AI Smart Translator</h1>
+                <span class="badge">Romanized & Script AI</span>
+            </div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <p class="subtitle">Break language barriers instantly with smart auto-detection & multi-language translation</p>
+
+    <!-- MAIN TRANSLATOR GRID -->
+    <div class="translator-grid">
+        <!-- INPUT CARD -->
+        <div class="card input-card">
+            <div class="card-header">
+                <div class="select-wrapper">
+                    <select id="fromLang" onchange="onLanguageChange()">
+                        <option value="auto" selected>✨ Auto Detect (Smart AI)</option>
+                        <option value="te-roman">Telugu (English Script / Telglish)</option>
+                        <option value="hi-roman">Hindi (English Script / Hinglish)</option>
+                        <option value="ta-roman">Tamil (English Script / Tanglish)</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="kn">Kannada (కన్నడ)</option>
+                        <option value="ml">Malayalam (మలయాళం)</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish (Español)</option>
+                        <option value="fr">French (Français)</option>
+                        <option value="de">German (Deutsch)</option>
+                        <option value="ar">Arabic (العربية)</option>
+                        <option value="ja">Japanese (日本語)</option>
+                        <option value="zh">Chinese (中文)</option>
+                        <option value="ko">Korean (한국어)</option>
+                        <option value="ru">Russian (Русский)</option>
+                        <option value="pt">Portuguese (Português)</option>
+                    </select>
+                </div>
+                <div class="card-actions">
+                    <button class="icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Speech to Text (Mic)" aria-label="Speech to Text">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" onclick="clearInput()" title="Clear Text" aria-label="Clear Input">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="textarea-wrapper">
+                <textarea id="inputText" placeholder="Enter text or type in any language (native or Romanized script)..." oninput="handleInput()"></textarea>
+            </div>
+
+            <!-- DETECTED BADGE / TRANSLITERATION PREVIEW -->
+            <div id="detectedBadge" class="detected-badge hidden">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span id="detectedText">Language Detected</span>
+            </div>
+
+            <div class="card-footer">
+                <button class="icon-btn text-btn" onclick="speakInputText()" title="Listen to Input" aria-label="Listen Input">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span>Listen</span>
+                </button>
+                <span id="charCount" class="char-count">0 / 2000</span>
+            </div>
+        </div>
+
+        <!-- SWAP BUTTON COLUMN -->
+        <div class="swap-column">
+            <button class="swap-btn" onclick="swapLanguages()" title="Swap Languages" aria-label="Swap Languages">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- OUTPUT CARD -->
+        <div class="card output-card">
+            <div class="card-header">
+                <div class="select-wrapper">
+                    <select id="toLang" onchange="onLanguageChange()">
+                        <option value="en" selected>English</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="kn">Kannada (కన్నడ)</option>
+                        <option value="ml">Malayalam (మలయాళం)</option>
+                        <option value="es">Spanish (Español)</option>
+                        <option value="fr">French (Français)</option>
+                        <option value="de">German (Deutsch)</option>
+                        <option value="ar">Arabic (العربية)</option>
+                        <option value="ja">Japanese (日本語)</option>
+                        <option value="zh">Chinese (中文)</option>
+                        <option value="ko">Korean (한국어)</option>
+                        <option value="ru">Russian (Русский)</option>
+                        <option value="pt">Portuguese (Português)</option>
+                    </select>
+                </div>
+                <div class="card-actions">
+                    <button class="icon-btn" onclick="copyOutput()" title="Copy Translation" aria-label="Copy Translation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="textarea-wrapper">
+                <textarea id="outputText" placeholder="Translation will appear here..." readonly></textarea>
+                <div id="loadingSpinner" class="spinner hidden"></div>
+            </div>
+
+            <div class="card-footer">
+                <button class="icon-btn text-btn" onclick="speakOutputText()" title="Listen to Translation" aria-label="Listen Output">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span>Listen</span>
+                </button>
+                <button class="icon-btn text-btn" onclick="shareTranslation()" title="Share Translation" aria-label="Share">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANSLATE ACTION BUTTON -->
+    <div class="action-bar">
+        <button id="translateBtn" class="translate-btn" onclick="translateText()">
+            <span class="btn-text">Translate Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- HISTORY SECTION -->
+    <section class="history-section">
+        <div class="history-header">
+            <h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Recent Translations
+            </h3>
+            <button class="clear-history-btn" onclick="clearHistory()" title="Clear translation history">Clear All</button>
+        </div>
+        <div id="historyList" class="history-list">
+            <p class="empty-history">No recent translations yet.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>AI Smart Translator &bull; Supports Script & Romanized Indian Languages</p>
+    </footer>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
